@@ -15,7 +15,7 @@ namespace MVCProject.Repositories.Classes
 
         public async Task<bool> AnyAsync(Expression<Func<Membership, bool>> predicate, CancellationToken ct = default)
         {
-            return await _dbcontext.Memberships.AnyAsync(predicate, ct);
+            return await _dbcontext.Memberships.AnyAsync(ct);
         }
     }
 }

@@ -3,6 +3,12 @@ using MVCProject.Contexts;
 using MVCProject.Repositories.Classes;
 using MVCProject.Repositories.Interfaces;
 using MVCProject.ViewModels;
+using MVCProject.Services.Interfaces;
+using MVCProject.Services.Classes;
+using MVCProject.ViewModels.Members;
+using MVCProject.ViewModels.Plans;
+using MVCProject.Profiles;
+
 
 namespace MVCProject
 {
@@ -21,8 +27,16 @@ namespace MVCProject
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
 
-            builder.Services.AddScoped<IPlanRepositoty, PlanRepository>();
-            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();  
+            builder.Services.AddScoped<IPlanRepositoty, PlanRepository>(); 
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>(); 
+            builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddAutoMapper(opt =>
+            {
+                opt.AddProfile(new MappingProfile());
+            });
+
 
 
 
