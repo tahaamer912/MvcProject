@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Diagnostics;
 
 namespace MVCProject.Entities
@@ -16,7 +16,7 @@ namespace MVCProject.Entities
 
         [NotMapped]
         public String Status => StartDate > DateTime.Now ? "Upcoming" : 
-                               EndDate < DateTime.Now ? "Active" : 
+                               EndDate >= DateTime.Now ? "Active" : 
                                "Expired";
 
 

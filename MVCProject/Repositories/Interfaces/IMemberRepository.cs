@@ -1,12 +1,15 @@
 ﻿using MVCProject.Entities;
 using MVCProject.ViewModels.Members;
+using System.Linq.Expressions;
 
 namespace MVCProject.Repositories.Interfaces
 {
-    public interface IMemberRepository
+    public interface IMemberRepository : IGenericRepository<Member>
+
     {
-        Task<IEnumerable<Member>> GetAllMembersAsync(CancellationToken ct = default);
         Task<Member?> GetMemberByIdAsync(int id,DateTime now, CancellationToken ct = default);
+
+        
     }
 }
         

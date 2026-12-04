@@ -7,6 +7,7 @@ using MVCProject.Services.Interfaces;
 using MVCProject.Services.Classes;
 using MVCProject.ViewModels.Members;
 using MVCProject.ViewModels.Plans;
+using MVCProject.ViewModels.Trainers;
 using MVCProject.Profiles;
 
 
@@ -29,9 +30,14 @@ namespace MVCProject
 
             builder.Services.AddScoped<IPlanRepositoty, PlanRepository>(); 
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
-            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>(); 
+            builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
+            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
+            builder.Services.AddScoped<IMemberShipService, MembershipService>();
             builder.Services.AddAutoMapper(opt =>
             {
                 opt.AddProfile(new MappingProfile());
