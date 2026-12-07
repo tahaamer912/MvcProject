@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using MVCProject.Services.Interfaces;
 using MVCProject.ViewModels.Members;
 
@@ -7,9 +7,11 @@ namespace MVCProject.Controllers
     public class MemberController : Controller
     {
         private readonly IMemberService _memberService;
-        public MemberController(IMemberService memberService)
+        private readonly IAttachmentService _attachmentService;
+        public MemberController(IMemberService memberService , IAttachmentService attachmentService)
         {
             _memberService = memberService;
+            _attachmentService = attachmentService;
         }
         #region index
         [HttpGet]
@@ -121,6 +123,26 @@ namespace MVCProject.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        #endregion
+
+
+        #region picture
+        [HttpGet]
+        public async Task<IActionResult> Picture(int id, CancellationToken ct = default)
+        {
+            var photo = await _memberService.GetMemberPhotoAsync(id, ct);
+            if (string.IsNullOrEmpty(photo))
+            {
+                return NotFound();
+            }
+            var file = _attachmentService.GetFile(photo, "MembersPictures");
+            if (file == null)
+            {
+                return NotFound();
+            }
+            return File(file.Value.stream, file.Value.contenttype.MediaType);
+            
+        }
         #endregion
 
 

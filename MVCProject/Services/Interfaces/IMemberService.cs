@@ -20,5 +20,8 @@ namespace MVCProject.Services.Interfaces
         //Delete member
         Task<bool> DeleteMemberAsync(int memberId, CancellationToken ct = default);
 
+        //Get member photo
+        Task<string?> GetMemberPhotoAsync(int memberId, CancellationToken ct = default); 
+
     }
 }

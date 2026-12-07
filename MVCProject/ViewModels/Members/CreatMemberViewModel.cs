@@ -5,6 +5,10 @@ namespace MVCProject.ViewModels.Members
 {
     public class CreatMemberViewModel
     {
+        [Display(Name = "Profile Photo")]
+        [Required(ErrorMessage = "Profile photo is required")]
+        public IFormFile PhotoFile { get; set; } = default!;
+
 
 
         [Required(ErrorMessage = "Name is required")]

@@ -1,4 +1,4 @@
-﻿// Route · Gym Management — small UI helpers (no framework needed)
+// Route · Gym Management — small UI helpers (no framework needed)
 (function () {
     // Sidebar toggle on small screens
     document.querySelectorAll("[data-nav-toggle]").forEach(btn =>
@@ -39,15 +39,17 @@
 
     // Photo preview on the create member form
     document.querySelectorAll("[data-photo-input]").forEach(input => {
-        const preview = document.querySelector(input.dataset.photoInput);
+        let preview = document.querySelector(input.dataset.photoInput);
         input.addEventListener("change", () => {
             const file = input.files && input.files[0];
             if (!file || !preview) return;
             const img = document.createElement("img");
+            img.id = preview.id;
             img.className = preview.className;
             img.alt = "Selected photo";
             img.src = URL.createObjectURL(file);
             preview.replaceWith(img);
+            preview = img;
         });
     });
 })();

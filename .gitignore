@@ -33,3 +33,6 @@ TestResults/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Uploaded member photos
+**/MembersPictures/

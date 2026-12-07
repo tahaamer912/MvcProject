@@ -9,13 +9,14 @@ using MVCProject.ViewModels.Members;
 using MVCProject.ViewModels.Plans;
 using MVCProject.ViewModels.Trainers;
 using MVCProject.Profiles;
+using GymManagement;
 
 
 namespace MVCProject
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -38,15 +39,16 @@ namespace MVCProject
             builder.Services.AddScoped<IMemberService, MemberService>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
             builder.Services.AddScoped<IMemberShipService, MembershipService>();
+            builder.Services.AddScoped<IAttachmentService, AttachmentService>();
             builder.Services.AddAutoMapper(opt =>
             {
                 opt.AddProfile(new MappingProfile());
             });
 
 
-
-
+          
             var app = builder.Build();
+            await app.MigrateAndSeedAsync();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())

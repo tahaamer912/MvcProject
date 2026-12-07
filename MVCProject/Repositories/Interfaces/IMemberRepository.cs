@@ -9,6 +9,9 @@ namespace MVCProject.Repositories.Interfaces
     {
         Task<Member?> GetMemberByIdAsync(int id,DateTime now, CancellationToken ct = default);
 
+        Task<string?> GetMemberPhotoAsync(int memberId, CancellationToken ct = default);
+
+
         
     }
 }

@@ -113,7 +113,10 @@ namespace MVCProject.Profiles
             CreateMap<Membership, MembershipViewModel>()
                 .ForMember(dest => dest.MemberName, opt => opt.MapFrom(src => src.Member.Name))
                 .ForMember(dest => dest.PlanName, opt => opt.MapFrom(src => src.Plan.Name));
-              
+
+            CreateMap<Member, MemberSelectListViewModel>();
+            CreateMap<Plan, PlanSelectListViewModel>();
+          
         }
 
     }
