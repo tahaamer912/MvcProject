@@ -2,6 +2,7 @@ using AutoMapper;
 using MVCProject.Entities;
 using MVCProject.ViewModels.Members;
 using MVCProject.ViewModels.Membership;
+using MVCProject.ViewModels.Sessions;
 using MVCProject.ViewModels.Trainers;
 
 namespace MVCProject.Profiles
@@ -13,6 +14,7 @@ namespace MVCProject.Profiles
             MapMember();
             MapMembership();
             MapTrainer();
+            MapSession();
         }
 
         private void MapMember()
@@ -117,6 +119,24 @@ namespace MVCProject.Profiles
             CreateMap<Member, MemberSelectListViewModel>();
             CreateMap<Plan, PlanSelectListViewModel>();
           
+        }
+
+        private void MapSession()
+        {
+            CreateMap<Session, SessionViewModel>()
+                .ForMember(dest => dest.TrainerName, opt => opt.MapFrom(src => src.Trainer.Name));
+
+            CreateMap<CreateSessionViewModel, Session>();
+
+            CreateMap<Session, UpdateSessionViewModel>();
+
+            CreateMap<UpdateSessionViewModel, Session>()
+                .AfterMap((_, dest) =>
+                {
+                    dest.UpdatedAt = DateTime.Now;
+                });
+
+            CreateMap<Trainer, TrainerSelectListViewModel>();
         }
 
     }
